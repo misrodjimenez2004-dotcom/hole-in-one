@@ -17,13 +17,13 @@ Run `python3 -m http.server 8000 --directory public` from the checkout and open 
 
 ## Implementation
 
-Only `public/` is deployed. The model module holds the tree, pricing, meter thresholds, world-space trajectory, timing constants, rewards and version-one state. The game module handles input, menus, saves, frame updates and the story. Course art and sprites are drawn procedurally on Canvas. Web Audio synthesizes the music and effects after interaction. Pixelify Sans is bundled under the SIL Open Font License in public/OFL.txt.
+The build copies only the contents of `public/` into `dist/`. The model module holds the tree, pricing, meter thresholds, world-space trajectory, timing constants, rewards and version-one state. The game module handles input, menus, saves, frame updates and the story. Course art and sprites are drawn procedurally on Canvas. Web Audio synthesizes the music and effects after interaction. Pixelify Sans is bundled under the SIL Open Font License in public/OFL.txt.
 
 The best distance may exceed the hole. A perfect shot uses full carry, bounce and roll less the player's strength adjustment. An overshoot never awards the prize. Lifetime earnings include the trillion-dollar prize, which goes toward the house. The ordinary golf balance stays available in the save. Active time pauses in settings, outside play, when hidden, in portrait or after 30 seconds without interaction.
 
 ## Tests and development
 
-Use Node 22 or newer. No npm install is required.
+Use Node as pinned in .node-version. Run `npm ci` to install the locked Wrangler development toolchain.
 
 - `npm test` checks scoring, purchases, prerequisites, caps, power-only progression, sampled trajectories, near misses and the cup.
 - `npm run simulate` runs six deterministic strategies. Columns show profile, swings, golf dollars, levels bought, hours, then cumulative minutes to 10/25/50/100/200/300/400/500/600/650 yards.
@@ -50,8 +50,21 @@ These are single seeded simulations, not measured human playtimes. Casual, avera
 
 Keep development in [misrodjimenez2004-dotcom/hole-in-one](https://github.com/misrodjimenez2004-dotcom/hole-in-one). Open feature branches against main.
 
-**GitHub Pages** — In Settings → Pages choose GitHub Actions as the source. Merge to main or run Test and publish golf on main. The workflow tests and publishes public/ at https://misrodjimenez2004-dotcom.github.io/hole-in-one/. Pull requests run checks without publishing.
+**GitHub Pages** — In Settings → Pages choose GitHub Actions as the source. Merge to main or run Test and publish golf on main. The workflow tests and publishes dist/ at https://misrodjimenez2004-dotcom.github.io/hole-in-one/. Pull requests run checks without publishing.
 
-**Cloudflare Pages** — Connect the same GitHub repository in Workers & Pages, choose main, select no framework, leave the build command empty and set the output directory to `public`. The included wrangler.toml also supports `npx wrangler pages deploy public --project-name hole-in-one` with an authorized Cloudflare account and Pages project.
+**Cloudflare Workers** — The existing Worker is `hole-in-one`. The connected build runs at the repository root with `npm run build` followed by `npx wrangler deploy`. Wrangler serves static assets from `dist/` at the Worker root, including the service worker at `/sw.js`. The deployment needs Cloudflare's existing build credentials. Never put tokens in the repository.
 
-Both hosts serve identical files. Keep paths relative, add new offline assets to public/sw.js and retain save migrations when changing the schema.
+To reproduce the build before publishing, run the following from the repository root.
+
+```sh
+npm ci
+npm run build
+npx wrangler deploy --dry-run
+npx wrangler dev --local
+```
+
+Open the localhost address printed by Wrangler. A dry run validates packaging without uploading or deploying. After merging, check the Workers build log for the merged revision and open the existing workers.dev address in Safari. Saves are local to the exact browser origin.
+
+For **Cloudflare Pages** compatibility, the same static output can also be served using build command `npm run build` and output directory `dist`. The existing deployment uses Workers.
+
+Keep paths relative, add new offline assets to public/sw.js and retain save migrations when changing the schema.
