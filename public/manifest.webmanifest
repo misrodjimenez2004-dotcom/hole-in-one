@@ -1,0 +1,14 @@
+{
+  "name": "HOLE IN ONE",
+  "short_name": "Hole in One",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#173346",
+  "theme_color": "#173346",
+  "icons": [
+    { "src": "icon192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

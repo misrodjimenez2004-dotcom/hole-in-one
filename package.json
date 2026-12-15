@@ -1,0 +1,14 @@
+{
+  "type": "module",
+  "scripts": {
+    "test": "node tests/model.test.js",
+    "simulate": "node tests/sim.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  },
+  "name": "hole-in-one",
+  "version": "1.0.0",
+  "private": true
+}
